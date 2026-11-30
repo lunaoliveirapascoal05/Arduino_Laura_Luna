@@ -1,131 +1,55 @@
 #include <Arduino.h>
-#include <SPI.h>
-#include <Adafruit_VS1053.h>
 #include <SD.h>
+#include <EEPROM.h>
+#include <SoftwareSerial.h>
+#include <Adafruit_VS1053.h>
+#include <Adafruit_Fingerprint.h>
 
-// Pinos do Music Maker SHIELD (nao mudar)
-#define SHIELD_RESET  -1   // reset (nao usado)
-#define SHIELD_CS      7   // chip select do VS1053
-#define SHIELD_DCS     6   // data/command select
-#define CARDCS         4   // chip select do cartao SD
-#define DREQ           3   // pedido de dados (interrupcao)
-
-// Pino onde ligaste o fio azul do sensor
-#define PINO_TOQUE     2
-
-// Quantas musicas tens no cartao (track001 ... trackNNN)
-#define NUM_MUSICAS    5
-
-Adafruit_VS1053_FilePlayer musicPlayer =
-  Adafruit_VS1053_FilePlayer(SHIELD_RESET, SHIELD_CS, SHIELD_DCS, DREQ, CARDCS);
-
-int musicaAtual = 0;
-
-// Lista os ficheiros do cartao no monitor serie
-void printDirectory(File dir, int numTabs) {
-  while (true) {
-    File entry = dir.openNextFile();
-    if (!entry) {
-      break;
-    }
-    for (uint8_t i = 0; i < numTabs; i++) {
-      Serial.print('\t');
-    }
-    Serial.print(entry.name());
-    if (entry.isDirectory()) {
-      Serial.println("/");
-      printDirectory(entry, numTabs + 1);
-    } else {
-      Serial.print("\t\t");
-      Serial.println(entry.size(), DEC);
-    }
-    entry.close();
-  }
-}
-
-// Escolhe uma musica ao calhas (diferente da atual) e toca-a
-void tocarMusicaAleatoria() {
-  int nova;
-  do {
-    nova = random(1, NUM_MUSICAS + 1);
-  } while (nova == musicaAtual && NUM_MUSICAS > 1);
-  musicaAtual = nova;
-
-  char nome[20];
-  sprintf(nome, "/track%03d.mp3", nova);
-
-  Serial.print(F("A tocar: "));
-  Serial.println(nome);
-
-  musicPlayer.stopPlaying();
-  musicPlayer.startPlayingFile(nome);
-}
+Adafruit_VS1053_FilePlayer player(-1, 7, 6, 3, 4);  // pinos do shield
+SoftwareSerial sensorSerial(2, 5);                  // leitor: TX->2, RX->5
+Adafruit_Fingerprint finger(&sensorSerial);
 
 void setup() {
-  Serial.begin(9600);
-  Serial.println(F("Music Maker + sensor de toque"));
-
-  pinMode(PINO_TOQUE, INPUT_PULLUP);
-
-  // Faz o random() dar resultados diferentes de cada vez
-  randomSeed(analogRead(A0));
-
-  if (!musicPlayer.begin()) {
-    Serial.println(F("VS1053 nao encontrado. Verifica o shield."));
-    while (1);
-  }
-  Serial.println(F("VS1053 encontrado"));
-
-  if (!SD.begin(CARDCS)) {
-    Serial.println(F("Cartao SD nao encontrado ou com erro"));
-    while (1);
-  }
-  Serial.println(F("Cartao SD OK. Ficheiros:"));
-  printDirectory(SD.open("/"), 0);
-
-  // Volume: 0 = maximo, numeros maiores = mais baixo
-  musicPlayer.setVolume(20, 20);
-
-  // Toca em segundo plano usando a interrupcao do DREQ
-  musicPlayer.useInterrupt(VS1053_FILEPLAYER_PIN_INT);
-
-  Serial.println(F("Pronto! Poe o dedo no sensor."));
-  tocarMusicaAleatoria();
+  randomSeed(analogRead(A0));                       // sorteio diferente de cada vez
+  player.begin();
+  SD.begin(4);                                      // cartão SD
+  player.setVolume(10, 10);                         // volume (menor = mais alto)
+  player.useInterrupt(VS1053_FILEPLAYER_PIN_INT);
+  finger.begin(57600);
 }
 
 void loop() {
-  // O sensor poe o pino em LOW quando sente um dedo
-  if (digitalRead(PINO_TOQUE) == LOW) {
-    tocarMusicaAleatoria();
+  uint8_t g = finger.getImage();                    // lê o leitor
 
-    // Espera que tires o dedo, para nao trocar varias vezes seguidas
-    while (digitalRead(PINO_TOQUE) == LOW) {
-      delay(20);
-    }
-    delay(200);
+  // A tocar: pára quando o dedo sai
+  if (player.playingMusic) {
+    if (g == FINGERPRINT_NOFINGER) player.stopPlaying();
+    return;
   }
 
-  // Se a musica acabar sozinha, toca outra
-  if (musicPlayer.stopped()) {
-    tocarMusicaAleatoria();
+  // Parado: espera um dedo
+  if (g != FINGERPRINT_OK || finger.image2Tz(1) != FINGERPRINT_OK) return;
+
+  int id;
+  if (finger.fingerSearch() == FINGERPRINT_OK) {
+    id = finger.fingerID;                           // dedo conhecido
+  } else {                                          // dedo novo: regista sozinho
+    id = EEPROM.read(0);                            // próximo número a usar
+    if (id < 1 || id > 15) id = 1;
+    finger.image2Tz(2);
+    finger.createModel();
+    finger.storeModel(id);                          // se o número já existe, substitui o mais antigo
+    EEPROM.update(0, id % 15 + 1);                  // próximo número (1 a 15, em círculo)
+    EEPROM.update(id, 0);                           // música nova para este número
   }
 
-  // Comandos pelo monitor serie: 's' para parar, 'p' para pausar/retomar
-  if (Serial.available()) {
-    char c = Serial.read();
-    if (c == 's') {
-      musicPlayer.stopPlaying();
-    }
-    if (c == 'p') {
-      if (!musicPlayer.paused()) {
-        Serial.println(F("Pausado"));
-        musicPlayer.pausePlaying(true);
-      } else {
-        Serial.println(F("Retomado"));
-        musicPlayer.pausePlaying(false);
-      }
-    }
+  int song = EEPROM.read(id);                       // música deste dedo
+  if (song < 1 || song > 15) {                      // sem música: sorteia e guarda
+    song = random(1, 16);
+    EEPROM.update(id, song);
   }
 
-  delay(50);
+  char file[16];
+  sprintf(file, "/track%03d.mp3", song);            // ex.: /track007.mp3
+  player.startPlayingFile(file);
 }
