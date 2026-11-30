@@ -1,107 +1,131 @@
-/*
- * Basic Arduino Template - Blink
- * ------------------------------
- * Blinks an LED connected to pin 13, once per second.
- *
- * Wiring: plug the LED straight into the top header of the UNO.
- *   - long leg  (+, anode)   -> pin 13
- *   - short leg (-, cathode) -> GND (right next to pin 13)
- *   (a 220 ohm resistor in series is the safer habit for LEDs)
- * The UNO's built-in "L" LED is also on pin 13, so it blinks too.
- *
- *              _____
- *             /     \
- *             | LED |
- *             |_____|
- *              |   |
- *          (-) |   | (+)
- *       short  |   |  long leg
- *   +----------|---|--------------------------------+
- *   |  AREF  GND  13   12   11   10    9    8      |
- *   |                                               |
- *   |  [USB]          ARDUINO UNO                   |
- *   |                                               |
- *   |  [PWR]                                        |
- *   +-----------------------------------------------+
- *
- * Every Arduino sketch has two required functions:
- *   setup() -> runs ONCE when the board powers on or is reset
- *   loop()  -> runs AGAIN AND AGAIN, forever, after setup() finishes
- *
- * In PlatformIO (unlike the Arduino IDE) we must include Arduino.h
- * ourselves. It gives us pinMode(), digitalWrite(), delay(), etc.
- */
 #include <Arduino.h>
+#include <SPI.h>
+#include <Adafruit_VS1053.h>
+#include <SD.h>
 
-// ---------------------------------------------------------------------------
-// Global variables
-// Declared OUTSIDE any function, so setup(), loop() and any other
-// function can use them. Their values are kept between loop() runs.
-// ---------------------------------------------------------------------------
+// Pinos do Music Maker SHIELD (nao mudar)
+#define SHIELD_RESET  -1   // reset (nao usado)
+#define SHIELD_CS      7   // chip select do VS1053
+#define SHIELD_DCS     6   // data/command select
+#define CARDCS         4   // chip select do cartao SD
+#define DREQ           3   // pedido de dados (interrupcao)
 
-// The pin our LED is connected to. "const" means it can never change.
-const int ledPin = 13;
+// Pino onde ligaste o fio azul do sensor
+#define PINO_TOQUE     2
 
-// An "int" stores a whole number (no decimals), e.g. -3, 0, 500.
-// Here it holds how long the LED stays on/off, in milliseconds.
-int blinkDelay = 500;
+// Quantas musicas tens no cartao (track001 ... trackNNN)
+#define NUM_MUSICAS    5
 
-// A "bool" (boolean) stores only two values: true or false.
-// It remembers whether the LED should be on (true) or off (false).
-// We start with the LED off.
-bool ledIsOn = false;
+Adafruit_VS1053_FilePlayer musicPlayer =
+  Adafruit_VS1053_FilePlayer(SHIELD_RESET, SHIELD_CS, SHIELD_DCS, DREQ, CARDCS);
 
-// ---------------------------------------------------------------------------
-// A dummy function
-// Functions let us give a name to a block of code and reuse it.
-//   void          -> this function does not return any value
-//   sayHello      -> the function's name
-//   ()            -> it takes no inputs (parameters)
-// It isn't needed for blinking - it's here to show how functions work.
-// ---------------------------------------------------------------------------
-void sayHello()
-{
-  Serial.println("Hello from sayHello()!");
+int musicaAtual = 0;
+
+// Lista os ficheiros do cartao no monitor serie
+void printDirectory(File dir, int numTabs) {
+  while (true) {
+    File entry = dir.openNextFile();
+    if (!entry) {
+      break;
+    }
+    for (uint8_t i = 0; i < numTabs; i++) {
+      Serial.print('\t');
+    }
+    Serial.print(entry.name());
+    if (entry.isDirectory()) {
+      Serial.println("/");
+      printDirectory(entry, numTabs + 1);
+    } else {
+      Serial.print("\t\t");
+      Serial.println(entry.size(), DEC);
+    }
+    entry.close();
+  }
 }
 
-// ---------------------------------------------------------------------------
-// setup(): runs once at the start
-// ---------------------------------------------------------------------------
-void setup()
-{
-  // Tell the board that ledPin is an OUTPUT (we send voltage out of it).
-  pinMode(ledPin, OUTPUT);
+// Escolhe uma musica ao calhas (diferente da atual) e toca-a
+void tocarMusicaAleatoria() {
+  int nova;
+  do {
+    nova = random(1, NUM_MUSICAS + 1);
+  } while (nova == musicaAtual && NUM_MUSICAS > 1);
+  musicaAtual = nova;
 
-  // Start serial communication at 9600 baud so we can print messages.
-  // Open the PlatformIO Serial Monitor to read them (speed must match:
-  // see monitor_speed in platformio.ini).
+  char nome[20];
+  sprintf(nome, "/track%03d.mp3", nova);
+
+  Serial.print(F("A tocar: "));
+  Serial.println(nome);
+
+  musicPlayer.stopPlaying();
+  musicPlayer.startPlayingFile(nome);
+}
+
+void setup() {
   Serial.begin(9600);
+  Serial.println(F("Music Maker + sensor de toque"));
 
-  // Call (use) our dummy function.
-  sayHello();
+  pinMode(PINO_TOQUE, INPUT_PULLUP);
+
+  // Faz o random() dar resultados diferentes de cada vez
+  randomSeed(analogRead(A0));
+
+  if (!musicPlayer.begin()) {
+    Serial.println(F("VS1053 nao encontrado. Verifica o shield."));
+    while (1);
+  }
+  Serial.println(F("VS1053 encontrado"));
+
+  if (!SD.begin(CARDCS)) {
+    Serial.println(F("Cartao SD nao encontrado ou com erro"));
+    while (1);
+  }
+  Serial.println(F("Cartao SD OK. Ficheiros:"));
+  printDirectory(SD.open("/"), 0);
+
+  // Volume: 0 = maximo, numeros maiores = mais baixo
+  musicPlayer.setVolume(20, 20);
+
+  // Toca em segundo plano usando a interrupcao do DREQ
+  musicPlayer.useInterrupt(VS1053_FILEPLAYER_PIN_INT);
+
+  Serial.println(F("Pronto! Poe o dedo no sensor."));
+  tocarMusicaAleatoria();
 }
 
-// ---------------------------------------------------------------------------
-// loop(): runs forever
-// ---------------------------------------------------------------------------
-void loop()
-{
-  // Flip the boolean: "!" means NOT, so true becomes false and
-  // false becomes true. Each time loop() runs, the state swaps.
-  ledIsOn = !ledIsOn;
+void loop() {
+  // O sensor poe o pino em LOW quando sente um dedo
+  if (digitalRead(PINO_TOQUE) == LOW) {
+    tocarMusicaAleatoria();
 
-  // Use the boolean to decide what to do.
-  if (ledIsOn)
-  {
-    digitalWrite(ledPin, HIGH); // HIGH = 5V on the pin -> LED on
-    Serial.println("LED is ON");
-  }
-  else
-  {
-    digitalWrite(ledPin, LOW); // LOW = 0V on the pin -> LED off
-    Serial.println("LED is OFF");
+    // Espera que tires o dedo, para nao trocar varias vezes seguidas
+    while (digitalRead(PINO_TOQUE) == LOW) {
+      delay(20);
+    }
+    delay(200);
   }
 
-  // Wait blinkDelay milliseconds before loop() runs again.
-  delay(blinkDelay);
+  // Se a musica acabar sozinha, toca outra
+  if (musicPlayer.stopped()) {
+    tocarMusicaAleatoria();
+  }
+
+  // Comandos pelo monitor serie: 's' para parar, 'p' para pausar/retomar
+  if (Serial.available()) {
+    char c = Serial.read();
+    if (c == 's') {
+      musicPlayer.stopPlaying();
+    }
+    if (c == 'p') {
+      if (!musicPlayer.paused()) {
+        Serial.println(F("Pausado"));
+        musicPlayer.pausePlaying(true);
+      } else {
+        Serial.println(F("Retomado"));
+        musicPlayer.pausePlaying(false);
+      }
+    }
+  }
+
+  delay(50);
 }
