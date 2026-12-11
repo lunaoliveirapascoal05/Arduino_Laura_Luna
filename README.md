@@ -48,9 +48,11 @@ Ligar o Arduino ao computador através do cabo USB.
 
 - **[ Yoon Chung Han/ Digiti Sonus](https://moxi.org/exhibit/digiti-sonus/)** — Exploração deste projeto como influência principal para a nossa ideia, utiliza a leitura das impressões e analisa as mesma retirando dados das mesmas para criar espectogramas.
 Com isto retirámos a ideia da ligação do uso do scanner de impressões digitais com o conceito inicial do uso da música.
-- **[Autor / Fingerprint Instrument](https://www.youtube.com/shorts/_q9NUji7xJM)** — A possibilidade do uso do leitor de impressões digitais e de as impressões digitais ficarem guardadas numa bibloteca, sendo reconhecidas.
+- **[LNADoesAudioStuff / Fingerprint Instrument](https://www.youtube.com/shorts/_q9NUji7xJM)** — A possibilidade do uso do leitor de impressões digitais e de as impressões digitais ficarem guardadas numa bibloteca, sendo reconhecidas.
+- **[Arduino mp3 player](https://www.youtube.com/shorts/Iz3m3rmpWCU)** — Materiais que foram usados (sem a parte do fingerprint scanner, mais adaptado á ideia inicial)
 
 ![Referência visual](media/referencia-01.jpg)
+
 
 ## c) Inputs / Outputs
 
@@ -59,7 +61,7 @@ Com isto retirámos a ideia da ligação do uso do scanner de impressões digita
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| Placa Ada fruit MP3 shield | 1 |	L~e os ficheiros do cartão e converte-os em som | Output |
+| Shield Ada fruit MP3 shield | 1 |	Lê os ficheiros do cartão e converte-os em som | Output |
 | Leitor de impressões digitais	| 1 | Lê e reconhece as impressões digitais | Input |
 | Cabo de Ligação Grove com 4 pinos e Cabo USB R3 | 1,1 | Ligações e alimentação | — |
 | Auscultadores de ouvido | 1 |	Meio para ouvir a música reproduzida | Output |
@@ -113,8 +115,8 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 [Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
 
-- **[Arduino mp3 player](https://www.youtube.com/shorts/Iz3m3rmpWCU)** — Materiais que foram usados (sem a parte do fingerprint scanner, mais adaptado á ideia inicial)
-- **[Fingerprint instrument](https://www.youtube.com/shorts/_q9NUji7xJM)** — Estudo das possibilidades de projetos parecidos á nossa ideia
+- **[Adafruit shield site oficial](https://learn.adafruit.com/adafruit-music-maker-shield-vs1053-mp3-wav-wave-ogg-vorbis-player)** — Site do shield usado para entender como funciona, as possibilidades, e uso da library da mesma
+
 
 
 ## Registo do protótipo
@@ -126,8 +128,6 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 **Vídeo:** [link para YouTube / Vimeo, ou ficheiro em `media/`]
 
 ## Processo
-
-[Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
 
 - **Iteração 1:** A ideia inicial era um MP3 clássico, mas com um design exterior diferente, com butões para pausar, tocaar, trocar de música, mas percebemos que não se encaixava bem na proposta de trabalho.
 - **Iteração 2:** Depois pensámos em adaptar este projeto juntando um scanner de impressões digitais, colocando o dedo apenas para trocar a música, mas mesmo assim achámos que não seria o ideal.
@@ -154,6 +154,5 @@ Prompts:
 1. Clonar o repositório e abri-lo no VSCode com a extensão **PlatformIO** (**PIO Home → Projects → Add Existing**).
 2. Montar o circuito segundo o [esquema](#esquema-do-circuito).
 3. Ligar o Arduino por USB e fazer **Upload**.
-4. Abrir o **Serial Monitor** (9600 baud) para ver os valores lidos.
 
 Guia completo: [Computação Física com Arduino](https://hacktoimprove.com/classes/Recursos/ComputacaoFisicaArduino/)
