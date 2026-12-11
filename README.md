@@ -1,4 +1,4 @@
-# [Nome do projeto]
+# [Música á ponta dos dedos]
 
 > [«Um objeto que reproduz música quando se coloca um dedo no scanner de impressões digitais, para associar uma música a essa impressão digital»]
 
@@ -44,10 +44,11 @@ Ligar o Arduino ao computador através do cabo USB.
 
 ## b) Referências
 
-[Referências conceptuais, artísticas e de design que sustentam o conceito. Para cada uma: link ou imagem + uma frase sobre o que se retira dela.]
+![Referência conceptuais] 
 
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
-- **[Autor / título da obra](https://link)** — [o que se retira desta referência]
+- **[ Yoon Chung Han/ Digiti Sonus](https://moxi.org/exhibit/digiti-sonus/)** — Exploração deste projeto como influência principal para a nossa ideia, utiliza a leitura das impressões e analisa as mesma retirando dados das mesmas para criar espectogramas.
+Com isto retirámos a ideia da ligação do uso do scanner de impressões digitais com o conceito inicial do uso da música.
+- **[Autor / Fingerprint Instrument](https://www.youtube.com/shorts/_q9NUji7xJM)** — A possibilidade do uso do leitor de impressões digitais e de as impressões digitais ficarem guardadas numa bibloteca, sendo reconhecidas.
 
 ![Referência visual](media/referencia-01.jpg)
 
@@ -58,10 +59,10 @@ Ligar o Arduino ao computador através do cabo USB.
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| Placa Ada fruit MP3 shield | 1 |	[o que sente]	Input
-| Leitor de impressões digitais	| 1 | Lê impressões digitais	Output
+| Placa Ada fruit MP3 shield | 1 |	L~e os ficheiros do cartão e converte-os em som | Output |
+| Leitor de impressões digitais	| 1 | Lê e reconhece as impressões digitais | Input |
 | Cabo de Ligação Grove com 4 pinos e Cabo USB R3 | 1,1 | Ligações e alimentação | — |
-| Auscultadores de ouvido | 1 |	Meio para ouvir a música reproduzida | — |
+| Auscultadores de ouvido | 1 |	Meio para ouvir a música reproduzida | Output |
 | Cartão micro sd 32 GB	| 1 | Guarda os ficheiros MP3 (as 15 músicas) | — |
 
 
@@ -70,15 +71,9 @@ Ligar o Arduino ao computador através do cabo USB.
 
 ## Esquema do circuito
 
-[Esquema desenhado (Tinkercad, Fritzing ou à mão) e/ou fotografia legível da montagem. Indicar os pinos usados.]
 
 ![Esquema do circuito](media/esquema.png)
 
-| Pino do Arduino | Ligado a |
-|-----------------|----------|
-| [A0] | [sinal do LDR] |
-| [13] | [LED] |
-| 5V / GND | [alimentação] |
 
 ## d) MCU + Algoritmo
 
@@ -108,14 +103,7 @@ REPETIR o ciclo
 ```
 
 ### Calibração
-
-[Valores lidos no Serial Monitor e limiares escolhidos.]
-
-| Situação | Valor lido |
-|----------|-----------:|
-| [ex.: luz ambiente] | [ ] |
-| [ex.: sensor tapado] | [ ] |
-| **Limiar escolhido** | **[ ]** |
+Dentro do nosso projeto, a calibração não se aplica por não haver sensores com valores a calibrar. O leitor de impressões digitais faz a decisão de reconhecer a impressão digital e associar o número aleatóriamente.
 
 ### Código
 
@@ -125,8 +113,9 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 [Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
 
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado: circuito, parte do código, biblioteca…]
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado]
+- **[Arduino mp3 player](https://www.youtube.com/shorts/Iz3m3rmpWCU)** — Materiais que foram usados (sem a parte do fingerprint scanner, mais adaptado á ideia inicial)
+- **[Fingerprint instrument](https://www.youtube.com/shorts/_q9NUji7xJM)** — Estudo das possibilidades de projetos parecidos á nossa ideia
+
 
 ## Registo do protótipo
 
@@ -140,12 +129,23 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 [Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
 
-- **Iteração 1:** [ ]
-- **Iteração 2:** [ ]
+- **Iteração 1:** A ideia inicial era um MP3 clássico, mas com um design exterior diferente, com butões para pausar, tocaar, trocar de música, mas percebemos que não se encaixava bem na proposta de trabalho.
+- **Iteração 2:** Depois pensámos em adaptar este projeto juntando um scanner de impressões digitais, colocando o dedo apenas para trocar a música, mas mesmo assim achámos que não seria o ideal.
+- **Iteração Final:** Passámos a usar o scanner de impressões digitais para associar um dedo a uma música, como se estivesse a associar essa música a essa pessoa. Cada dedo rcebe uma música aleatória, que fica guardada na memória, e o mesmo dedo, colocado corretamente, vai tocar sempre a mesma música.
+- **Dificuldades no projeto:** No início tivemos algumas dificuldades pois era a primeira vez que produziamos algo juntando código e arduino (hardware), então testamos mas não tinhamos a bibloteca correta para as músicas, após colocarmos a bibloteca do adafruit, colocámos as músicas com os nomes track000.mp3 de 1 a 15, e depois da escolha de usar o detetor de impressões digitais, tivemos tamb+em de colocar a bibloteca da mesma.
+Tentámos simular no Wokwi, mas o simulador não tinha o shield do adafruit nem o leitor de impressões.
+Já após o teste de aula que funcionou de maneira correta, vimos que se não colocarmos o dedo de forma direita, ele não deteta bem e dá outra música pois assume que é um novo dedo.
+Apesar dos precalsos, o projeto ficou completo e funciona de maneira correta ligado ao hardware.
+
+Este projeto não tem ligação com o projeto (com)FORMA.
 
 ## Uso de IA
 
-[Que ferramentas de IA foram usadas (ChatGPT, Claude, Copilot…) e para quê. Indicar que partes do código ou do texto foram geradas ou assistidas. Se não foi usada, escrever «Não foi usada IA».]  Claude 
+Usámos o Claude como apoio para escrever e corrigir o código, a resolver os erros no mesmo, e por fim para ajudar na montagem do arduino e perceber quais as ligações dos cabos.
+
+Prompts:
+-
+-
 
 ---
 
