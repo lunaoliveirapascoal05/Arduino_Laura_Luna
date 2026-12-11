@@ -1,6 +1,6 @@
 # [Nome do projeto]
 
-> [Uma frase que descreve o objeto: «Um objeto que ___ quando ___, para ___.»]
+> [«Um objeto que reproduz música quando se coloca um dedo no scanner de impressões digitais, para associar uma música a essa impressão digital»]
 
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
@@ -12,7 +12,35 @@
 
 ## a) Conceito / Motivação
 
-[Porquê este objeto? Para quem? O que deve provocar em quem o usa? Descrever a intenção — um propósito (resolver, ajudar, informar) ou uma intenção artística/expressiva. 1 a 2 parágrafos.]
+Este projeto consiste no desenvolvimento de um MP3 interativo que utiliza um sensor de impressão digital como forma de ativação e seleção de música.
+O funcionamento do MP3 baseia-se na leitura da impressão digital do utilizador. Sempre que alguém coloca o dedo no sensor, ele seleciona uma música do cartão micro SD que é reproduzida através dos auscultadores ligados ao leitor.
+
+Cada pessoa possui uma impressão digital única, que funciona como uma característica de identificação pessoal. Através deste projeto, pretende-se explorar a possibilidade de transformar essa característica física numa experiência sonora.
+O principal propósito é criar um objeto intuitivo e interativo que aproxime a tecnologia do corpo humano, explorando a relação entre identidade, individualidade e música.
+
+
+## Materiais necessários
+1 placa Uno;
+1 shield Adafruit MP3;
+1 sensor de impressão digital;
+1 cartão microSD com 15 músicas;
+1 cabo USB R3; 
+1 cabo groove com 4 cabos macho
+1 par de auscultadores com fio
+
+
+## Montagem 
+Encaixar a placa Adafruit Music Maker sobre o Arduino Uno, alinhando cuidadosamente todos os pinos.
+Inserir o cartão microSD na ranhura da placa Music Maker.
+Ligar os auscultadores à entrada de áudio da placa Music Maker.
+Ligar a ficha branca do cabo do sensor à entrada correspondente na placa do leitor de impressões digitais.
+Ligar os fios da outra extremidade às entradas da placa Music Maker, respeitando as seguintes ligações:
+Fio preto → Entrada GND;
+Fio vermelho → Entrada 5V;
+Fio amarelo → Entrada 2;
+Fio branco → Entrada 5.
+Ligar o Arduino ao computador através do cabo USB.
+
 
 ## b) Referências
 
@@ -30,18 +58,12 @@
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| [ex.: LDR + resistência 10 kΩ] | [1] | [o que sente] | Input |
-| [ex.: LED + resistência 220 Ω] | [1] | [o que faz] | Output |
-| [ex.: breadboard, fios, cabo USB] | [—] | [ligações e alimentação] | — |
+| Placa Ada fruit MP3 shield | 1 |	[o que sente]	Input
+| Leitor de impressões digitais	| 1 | Lê impressões digitais	Output
+| Cabo de Ligação Grove com 4 pinos e Cabo USB R3 | 1,1 | Ligações e alimentação | — |
+| Auscultadores de ouvido | 1 |	Meio para ouvir a música reproduzida | — |
+| Cartão micro sd 32 GB	| 1 | Guarda os ficheiros MP3 (as 15 músicas) | — |
 
-### Ligação ao computador (se existir)
-
-[Apagar esta secção se o projeto não usar o computador.]
-
-| Sentido | O que circula pela porta série | Exemplo |
-|---------|--------------------------------|---------|
-| Computador → Arduino (input) | [ex.: tecla premida, volume do microfone, dados da webcam] | [o que provoca no objeto] |
-| Arduino → Computador (output) | [ex.: valor do sensor enviado com `Serial.println()`] | [o que aparece no ecrã / projetor / som] |
 
 - **Sketch p5.js:** [https://github.com/lunaoliveirapascoal05/Arduino_Laura_Luna]
 - **GitHub Pages:** [link para a página]
@@ -62,7 +84,9 @@
 
 ### Como funciona
 
-[Explicar a lógica: o que acontece no `setup()` (uma vez) e a cada volta do `loop()`. Pode ser texto, fluxograma ou pseudocódigo.]
+No setup() o código corre uma vez ao ligar, quando o arduino é ligado, ele inicia o gerador de números, o pino A0 não está ligado a nada, é lido apenas para obtermos o valor aleatório das músicas para que não esteja sempre a sortear a mesma sequência de músicas.
+Após isso, ele liga o leitor de música (Adafruit shield), lê o cartão microsd e define um volume.
+Por fim liga o leitor de impressões digitais.
 
 ```text
 SE [condição, ex.: valor do sensor < limiar]
