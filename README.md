@@ -87,11 +87,24 @@ Ligar o Arduino ao computador através do cabo USB.
 No setup() o código corre uma vez ao ligar, quando o arduino é ligado, ele inicia o gerador de números, o pino A0 não está ligado a nada, é lido apenas para obtermos o valor aleatório das músicas para que não esteja sempre a sortear a mesma sequência de músicas.
 Após isso, ele liga o leitor de música (Adafruit shield), lê o cartão microsd e define um volume.
 Por fim liga o leitor de impressões digitais.
+A cada volta do loop(), o arduino faz a pergunta "está algum dedo pousado no leitor de impressóes digitais?", se estiver ele toca a música que foi escolhida aleatóriamente, e quando o dedo é retirado, ele reconhece e pára a música. Quando ele está parado (sem dedo em cima do leitor), e ele reconhece um dedo que já foi previamente detetado, ele devolve o número que foi anteriormente atribuído de 1 a 15 (quantidade de músicas no cartão microsd).
+Quando estas 15 vagas são preenchidas, a vaga 1 é substituída pela impressão digital que foi usada mais recentemente.
 
-```text
-SE [condição, ex.: valor do sensor < limiar]
-ENTÃO [ação, ex.: liga o LED]
-SENÃO [ação, ex.: desliga o LED]
+Com isto, com o dedo colocado corretamente, o arduino consulta a memória e se a impressão já tiver sido detetada tocar sempre a mesma música.
+
+
+```SE existir um dedo no sensor
+ENTÃO
+    LER a impressão digital
+    IDENTIFICAR o utilizador
+    SELECIONAR a música correspondente
+    REPRODUZIR a música
+
+SENÃO
+    PARAR a reprodução da música
+    AGUARDAR por um novo dedo no sensor
+
+REPETIR o ciclo
 ```
 
 ### Calibração
