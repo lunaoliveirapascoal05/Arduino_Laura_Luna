@@ -41,17 +41,23 @@ Fio amarelo → Entrada 2;
 Fio branco → Entrada 5.
 Ligar o Arduino ao computador através do cabo USB.
 
+Após criármos o conceito, o código e colocarmos o arduino a funcionar, criamos também uma pequena caixa para deixar tudo mais organizado e simular como o nosso objeto poderia ser apresentado numa esposição por exemplo.
+
+ FOTO CAIXA COM ARDUINO LA DENTRO!!!!
+
 
 ## b) Referências
 
 ![Referência conceptuais] 
 
-- **[ Yoon Chung Han/ Digiti Sonus](https://moxi.org/exhibit/digiti-sonus/)** — Exploração deste projeto como influência principal para a nossa ideia, utiliza a leitura das impressões e analisa as mesma retirando dados das mesmas para criar espectogramas.
+- **[Yoon Chung Han/ Digiti Sonus](https://moxi.org/exhibit/digiti-sonus/)** — Exploração deste projeto como influência principal para a nossa ideia, utiliza a leitura das impressões e analisa as mesma retirando dados das mesmas para criar espectogramas.
 Com isto retirámos a ideia da ligação do uso do scanner de impressões digitais com o conceito inicial do uso da música.
 - **[LNADoesAudioStuff / Fingerprint Instrument](https://www.youtube.com/shorts/_q9NUji7xJM)** — A possibilidade do uso do leitor de impressões digitais e de as impressões digitais ficarem guardadas numa bibloteca, sendo reconhecidas.
-- **[Arduino mp3 player](https://www.youtube.com/shorts/Iz3m3rmpWCU)** — Materiais que foram usados (sem a parte do fingerprint scanner, mais adaptado á ideia inicial)
+- **[digiiash / Arduino mp3 player](https://www.youtube.com/shorts/Iz3m3rmpWCU)** — Materiais que foram usados (sem a parte do fingerprint scanner, mais adaptado á ideia inicial)
+- **[Pulse Index — Rafael Lozano-Hemmer (2010)](https://www.lozano-hemmer.com/pulse_index.php?utm_source)** — Esta instalação regista as impressões digitais e os batimentos cardíacos dos participantes, transformando os seus próprios dados numa exposição interativa.
 
-![Referência visual](media/referencia-01.jpg)
+
+![Referência visual](media/referencia-01.jpg) colocar foto yoon chung han
 
 
 ## c) Inputs / Outputs
@@ -61,8 +67,8 @@ Com isto retirámos a ideia da ligação do uso do scanner de impressões digita
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| Shield Ada fruit MP3 shield | 1 |	Lê os ficheiros do cartão e converte-os em som | Output |
-| Leitor de impressões digitais	| 1 | Lê e reconhece as impressões digitais | Input |
+| Shield Ada fruit MP3 | 1 | Lê os ficheiros do cartão e converte-os em som | Output |
+| Leitor de impressões digitais UART | 1 | Lê e reconhece as impressões digitais | Input |
 | Cabo de Ligação Grove com 4 pinos e Cabo USB R3 | 1,1 | Ligações e alimentação | — |
 | Auscultadores de ouvido | 1 |	Meio para ouvir a música reproduzida | Output |
 | Cartão micro sd 32 GB	| 1 | Guarda os ficheiros MP3 (as 15 músicas) | — |
@@ -113,10 +119,9 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ## e) Referências técnicas
 
-[Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
-
 - **[Adafruit shield site oficial](https://learn.adafruit.com/adafruit-music-maker-shield-vs1053-mp3-wav-wave-ogg-vorbis-player)** — Site do shield usado para entender como funciona, as possibilidades, e uso da library da mesma
-
+- **[Just Baselmans / 3 opções para reproduzir áudio no Arduino](https://www.youtube.com/watch?v=UN9XPWHamHwr)** — Opções de reprodução de áudio e estudo da lógica do arduino
+- **[BMonster Laboratory / Crie um tocador de música Arduino usando um shield de MP3 Sparkfun - Um tutorial para iniciante](https://www.youtube.com/watch?v=ERwS_yn8ClY)** — Montagem do Arduino 
 
 
 ## Registo do protótipo
@@ -141,11 +146,12 @@ Este projeto não tem ligação com o projeto (com)FORMA.
 
 ## Uso de IA
 
-Usámos o Claude como apoio para escrever e corrigir o código, a resolver os erros no mesmo, e por fim para ajudar na montagem do arduino e perceber quais as ligações dos cabos.
+Usámos o Claude como apoio para escrever e corrigir o código, e para ajudar na montagem do arduino e perceber quais as ligações dos cabos adaptado á nossa ideia.
 
 Prompts:
--
--
+-Ajuda me a criar um código para arduino que permita associar uma impressão digital a uma música aleatória dentro desta lista (print das músicas nos ficheiros do cartão microsd)
+-Como faço para que, quando uma impressão digital que já tenha sido registada, quando volta a ser colocada no leitor, volte a ser reproduzir a mesma música
+-Explica me passo a passo de que forma devo encaixar os diferentes componentes, estes sendo: Arduino UNO, Shield da Ada fruit MP3 music maker, cartão micro SD, leitor de impressões digitais UART, cabo de Ligação Grove jumper/macho, auscultadores de ouvido, cabo USB R3.
 
 ---
 
