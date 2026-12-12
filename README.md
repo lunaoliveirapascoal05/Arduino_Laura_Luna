@@ -5,7 +5,7 @@
 ![Fotografia principal do protótipo](media/foto-principal.jpg)
 
 **Dupla:** Luna Oliveira Pascoal · Laura Catalino Santos\
-**Turma:** [TL]\
+**Turma:** TL\
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
 
 ---
@@ -25,8 +25,8 @@ O principal propósito é criar um objeto intuitivo e interativo que aproxime a 
 1 sensor de impressão digital;
 1 cartão microSD com 15 músicas;
 1 cabo USB R3; 
-1 cabo groove com 4 cabos macho
-1 par de auscultadores com fio
+1 cabo groove com 4 cabos macho;
+1 par de auscultadores com fio.
 
 
 ## Montagem 
@@ -125,7 +125,7 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ![Protótipo em uso](media/prototipo-01.jpg)
 
-**Vídeo:** [link para YouTube / Vimeo, ou ficheiro em `media/`]
+**Vídeo de demonstração a funcionar:** [https://youtube.com/shorts/N-s2b2-GKKQ]
 
 ## Processo
 
