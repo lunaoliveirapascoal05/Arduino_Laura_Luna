@@ -1,4 +1,4 @@
-# [Música à ponta dos dedos]
+# Música à ponta dos dedos
 
 > «Um objeto que reproduz música quando se coloca um dedo no scanner de impressões digitais, para associar uma música a essa impressão digital»
 
@@ -97,7 +97,13 @@ Com isto, com o dedo colocado corretamente, o arduino consulta a memória e se a
 ENTÃO
     LER a impressão digital
     IDENTIFICAR o utilizador
+      SE a impressão já está registada
+      USAR o número que lhe foi atribuído
+SENÃO
+      Registar a impressão com o próximo número livre (1 a 15)
     SELECIONAR a música correspondente
+       SE ainda não estiver registado/não tiver música associada
+         SORTEAR uma música e GUARDAR na memória 
     REPRODUZIR a música
 
 SENÃO
