@@ -28,7 +28,7 @@ O principal propósito é criar um objeto intuitivo e interativo que aproxime a 
 Com isto retirámos a ideia da ligação do uso do scanner de impressões digitais com o conceito inicial do uso da música.
 - **[LNADoesAudioStuff / Fingerprint Instrument](https://www.youtube.com/shorts/_q9NUji7xJM)** — A possibilidade do uso do leitor de impressões digitais e de as impressões digitais ficarem guardadas numa biblioteca, sendo reconhecidas.
 - **[digiiash / Arduino mp3 player](https://www.youtube.com/shorts/Iz3m3rmpWCU)** — Materiais que foram usados (sem a parte do fingerprint scanner, mais adaptado à ideia inicial)
-- **[Pulse Index — Rafael Lozano-Hemmer (2010)](https://www.lozano-hemmer.com/pulse_index.php?utm_source)** — Esta instalação regista as impressões digitais e os batimentos cardíacos dos participantes, transformando os seus próprios dados numa exposição interativa.
+- **[Pulse Index — Rafael Lozano-Hemmer (2010)](https://www.lozano-hemmer.com/pulse_index.php?utm_source)** — Esta instalação regista as impressões digitais e os batimentos cardíacos dos participantes, transformando os seus próprios dados numa exposição interativa. Retirámos a ideia de usar a impressão digital como identidade de cada pessoa, que fica registada e é transformada numa experiência individual.
 
 
 ![Referência visual: Yoon Chung Han, Digiti Sonus](media/referencia-instalacao-impressoes-digitais.jpg)
@@ -48,8 +48,9 @@ Com isto retirámos a ideia da ligação do uso do scanner de impressões digita
 | Cartão microSD 32 GB	| 1 | Guarda os ficheiros MP3 (as 15 músicas) | — |
 
 
-- **Repositório GitHub** (https://github.com/lunaoliveirapascoal05/Arduino_Laura_Luna)
+- **Repositório GitHub** [Arduino_Laura_Luna](https://github.com/lunaoliveirapascoal05/Arduino_Laura_Luna)
 
+- **GitHub Pages**[Música à ponta dos dedos](https://lunaoliveirapascoal05.github.io/Arduino_Laura_Luna/)
 ## Esquema do circuito
 
 ![Tinkercad- Esquema de circuito](media/esquema-de-ligacoes.jpg)
@@ -116,29 +117,29 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ![Ligações arduino](media/montagem-teste-do-sensor.jpg)
 
-[**Vídeo de demonstração a funcionar:**] (https://youtube.com/shorts/N-s2b2-GKKQ)
+**Vídeo de demonstração a funcionar:** [Ver no YouTube](https://youtube.com/shorts/N-s2b2-GKKQ)
 
 ## Materiais usados
-1 placa Uno;
-1 shield Adafruit MP3;
-1 sensor de impressão digital;
-1 cartão microSD com 15 músicas;
-1 cabo USB R3; 
-1 cabo grove com 4 pinos macho;
-1 par de auscultadores com fio.
+- 1 placa Uno;
+- 1 shield Adafruit MP3;
+- 1 sensor de impressão digital;
+- 1 cartão microSD com 15 músicas;
+- 1 cabo USB R3; 
+- 1 cabo grove com 4 pinos macho;
+- 1 par de auscultadores com fio.
 
 
 ## Montagem 
-Encaixar a placa Adafruit Music Maker sobre o Arduino Uno, alinhando cuidadosamente todos os pinos.
-Inserir o cartão microSD na ranhura da placa Music Maker.
-Ligar os auscultadores à entrada de áudio da placa Music Maker.
-Ligar a ficha branca do cabo do sensor à entrada correspondente na placa do leitor de impressões digitais.
-Ligar os fios da outra extremidade às entradas da placa Music Maker, respeitando as seguintes ligações:
-Fio preto → Entrada GND;
-Fio vermelho → Entrada 5V;
-Fio amarelo → Entrada 2;
-Fio branco → Entrada 5.
-Ligar o Arduino ao computador através do cabo USB.
+1. Encaixar a placa Adafruit Music Maker sobre o Arduino Uno, alinhando cuidadosamente todos os pinos.
+2. Inserir o cartão microSD na ranhura da placa Music Maker.
+3. Ligar os auscultadores à entrada de áudio da placa Music Maker.
+4. Ligar a ficha branca do cabo do sensor à entrada correspondente na placa do leitor de impressões digitais.
+5. Ligar os fios da outra extremidade às entradas da placa Music Maker, respeitando as seguintes ligações:
+- Fio preto → Entrada GND;
+- Fio vermelho → Entrada 5V;
+- Fio amarelo → Entrada 2;
+- Fio branco → Entrada 5.
+6. Ligar o Arduino ao computador através do cabo USB.
 
 Após criarmos o conceito, o código e colocarmos o arduino a funcionar, fizemos também uma pequena caixa de papelão para deixar tudo mais organizado e simular como o nosso objeto poderia ser apresentado, por exemplo, numa exposição artística.
 

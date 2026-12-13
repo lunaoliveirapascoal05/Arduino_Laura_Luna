@@ -64,7 +64,7 @@ void loop() {
   }
 
   char file[16];
-// ex.: /track007.mp3
+//Número de próximo dedo a registar
   sprintf(file, "/track%03d.mp3", song);
   player.startPlayingFile(file);
 }
