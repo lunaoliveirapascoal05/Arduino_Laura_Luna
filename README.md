@@ -51,6 +51,8 @@ Com isto retirámos a ideia da ligação do uso do scanner de impressões digita
 - **Repositório GitHub** [Arduino_Laura_Luna](https://github.com/lunaoliveirapascoal05/Arduino_Laura_Luna)
 
 - **GitHub Pages** [Música à ponta dos dedos](https://lunaoliveirapascoal05.github.io/Arduino_Laura_Luna/)
+
+
 ## Esquema do circuito
 
 ![Tinkercad- Esquema de circuito](media/esquema-de-ligacoes.jpg)
@@ -61,9 +63,12 @@ Com isto retirámos a ideia da ligação do uso do scanner de impressões digita
 ### Como funciona
 
 No setup() o código corre uma vez ao ligar, quando o arduino é ligado, ele inicia o gerador de números, o pino A0 não está ligado a nada, é lido apenas para obtermos o valor aleatório das músicas para que não esteja sempre a sortear a mesma sequência de músicas.
+
 Após isso, ele liga o leitor de música (Adafruit shield), lê o cartão microSD e define um volume.
+
 Por fim liga o leitor de impressões digitais.
 A cada volta do loop(), ele faz a pergunta, "está algum dedo pousado no leitor de impressões digitais?", se estiver ele toca a música que foi escolhida aleatóriamente, e quando o dedo é retirado, ele reconhece e pára a música. Quando ele está parado (sem dedo em cima do leitor), e ele reconhece um dedo que já foi previamente detetado, ele devolve o número que foi anteriormente atribuído de 1 a 15 (quantidade de músicas no cartão microSD).
+
 Quando estas 15 vagas são preenchidas, o dedo novo volta à vaga 1 e substitui o dedo que foi registado há mais tempo.
 
 Com isto, com o dedo colocado corretamente, o arduino consulta a memória e se a impressão já tiver sido detetada toca sempre a mesma música.
@@ -91,6 +96,7 @@ REPETIR o ciclo
 ```
 
 ### Calibração
+
 Dentro do nosso projeto, a calibração não se aplica por não haver sensores com valores a calibrar. O leitor de impressões digitais faz a decisão de reconhecer a impressão digital e associar o número aleatoriamente.
 
 ### Código
@@ -119,6 +125,19 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 **Vídeo de demonstração a funcionar:** [Ver no YouTube](https://youtube.com/shorts/N-s2b2-GKKQ)
 
+
+## Processo
+
+- **Iteração 1:** A ideia inicial era um MP3 clássico, mas com um design exterior diferente, com botões para pausar, tocar, trocar de música, mas percebemos que não se encaixava bem na proposta de trabalho.
+- **Iteração 2:** Depois pensámos em adaptar este projeto juntando um scanner de impressões digitais, colocando o dedo apenas para trocar a música, mas mesmo assim achámos que não seria o ideal.
+- **Iteração Final:** Passámos a usar o scanner de impressões digitais para associar um dedo a uma música, como se estivesse a associar essa música a essa pessoa. Cada dedo recebe uma música aleatória, que fica guardada na memória, e o mesmo dedo, colocado corretamente, vai tocar sempre a mesma música.
+- **Dificuldades no projeto:** No início tivemos algumas dificuldades pois era a primeira vez que produzíamos algo juntando código e arduino (hardware), então testámos mas não tínhamos a biblioteca correta para as músicas, após colocarmos a biblioteca do adafruit, colocámos as músicas com os nomes track001.mp3 a track015.mp3, e depois da escolha de usar o detetor de impressões digitais, tivemos também de colocar a biblioteca da mesma.
+Tentámos simular no Wokwi, mas o simulador não tinha o shield do adafruit nem o leitor de impressões.
+Já após o teste de aula que funcionou de maneira correta, vimos que se não colocarmos o dedo de forma direita, ele não deteta bem e dá outra música pois assume que é um novo dedo.
+Apesar dos percalços, o projeto ficou completo e funciona de maneira correta ligado ao hardware.
+
+Este projeto não tem ligação com o projeto (com)FORMA.
+
 ## Materiais usados
 - 1 placa Uno;
 - 1 shield Adafruit MP3;
@@ -143,17 +162,6 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 Após criarmos o conceito, o código e colocarmos o arduino a funcionar, fizemos também uma pequena caixa de papelão para deixar tudo mais organizado e simular como o nosso objeto poderia ser apresentado, por exemplo, numa exposição artística.
 
-## Processo
-
-- **Iteração 1:** A ideia inicial era um MP3 clássico, mas com um design exterior diferente, com botões para pausar, tocar, trocar de música, mas percebemos que não se encaixava bem na proposta de trabalho.
-- **Iteração 2:** Depois pensámos em adaptar este projeto juntando um scanner de impressões digitais, colocando o dedo apenas para trocar a música, mas mesmo assim achámos que não seria o ideal.
-- **Iteração Final:** Passámos a usar o scanner de impressões digitais para associar um dedo a uma música, como se estivesse a associar essa música a essa pessoa. Cada dedo recebe uma música aleatória, que fica guardada na memória, e o mesmo dedo, colocado corretamente, vai tocar sempre a mesma música.
-- **Dificuldades no projeto:** No início tivemos algumas dificuldades pois era a primeira vez que produzíamos algo juntando código e arduino (hardware), então testámos mas não tínhamos a biblioteca correta para as músicas, após colocarmos a biblioteca do adafruit, colocámos as músicas com os nomes track---.mp3 de 1 a 15, e depois da escolha de usar o detetor de impressões digitais, tivemos também de colocar a biblioteca da mesma.
-Tentámos simular no Wokwi, mas o simulador não tinha o shield do adafruit nem o leitor de impressões.
-Já após o teste de aula que funcionou de maneira correta, vimos que se não colocarmos o dedo de forma direita, ele não deteta bem e dá outra música pois assume que é um novo dedo.
-Apesar dos percalços, o projeto ficou completo e funciona de maneira correta ligado ao hardware.
-
-Este projeto não tem ligação com o projeto (com)FORMA.
 
 ## Uso de IA
 
