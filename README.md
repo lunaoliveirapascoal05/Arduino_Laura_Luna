@@ -43,12 +43,10 @@ Ligar o Arduino ao computador através do cabo USB.
 
 Após criármos o conceito, o código e colocarmos o arduino a funcionar, criamos também uma pequena caixa para deixar tudo mais organizado e simular como o nosso objeto poderia ser apresentado numa esposição por exemplo.
 
- FOTO CAIXA COM ARDUINO LA DENTRO!!!!
+![Caixa com o Arduino lá dentro](media/prototipo-interior-arduino.jpg)
 
 
 ## b) Referências
-
-![Referência conceptuais] 
 
 - **[Yoon Chung Han/ Digiti Sonus](https://moxi.org/exhibit/digiti-sonus/)** — Exploração deste projeto como influência principal para a nossa ideia, utiliza a leitura das impressões e analisa as mesma retirando dados das mesmas para criar espectogramas.
 Com isto retirámos a ideia da ligação do uso do scanner de impressões digitais com o conceito inicial do uso da música.
@@ -57,7 +55,7 @@ Com isto retirámos a ideia da ligação do uso do scanner de impressões digita
 - **[Pulse Index — Rafael Lozano-Hemmer (2010)](https://www.lozano-hemmer.com/pulse_index.php?utm_source)** — Esta instalação regista as impressões digitais e os batimentos cardíacos dos participantes, transformando os seus próprios dados numa exposição interativa.
 
 
-![Referência visual](media/referencia-01.jpg) colocar foto yoon chung han
+![Referência visual: Yoon Chung Han, Digiti Sonus](media/referencia-instalacao-impressoes-digitais.jpg)
 
 
 ## c) Inputs / Outputs
@@ -80,7 +78,7 @@ Com isto retirámos a ideia da ligação do uso do scanner de impressões digita
 ## Esquema do circuito
 
 
-![Esquema do circuito](media/esquema.png)
+![Esquema do circuito](media/esquema-de-ligacoes.jpg)
 
 
 ## d) MCU + Algoritmo
@@ -128,7 +126,15 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 [Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
 
-![Protótipo em uso](media/prototipo-01.jpg)
+![Protótipo em uso](media/interacao-duas-maos.jpg)
+
+![Dedo no sensor](media/interacao-dedo-no-sensor.jpg)
+
+![Protótipo visto de cima](media/prototipo-vista-de-cima.jpg)
+
+![Ligações entre o sensor e a shield](media/montagem-ligacoes-vista-de-cima.jpg)
+
+![Teste do sensor](media/montagem-teste-do-sensor.jpg)
 
 **Vídeo de demonstração a funcionar:** [https://youtube.com/shorts/N-s2b2-GKKQ]
 
