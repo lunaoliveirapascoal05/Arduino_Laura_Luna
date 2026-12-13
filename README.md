@@ -19,31 +19,7 @@ Cada pessoa possui uma impressão digital única, que funciona como uma caracter
 O principal propósito é criar um objeto intuitivo e interativo que aproxime a tecnologia do corpo humano, explorando a relação entre identidade, individualidade e música.
 
 
-## Materiais necessários
-1 placa Uno;
-1 shield Adafruit MP3;
-1 sensor de impressão digital;
-1 cartão microSD com 15 músicas;
-1 cabo USB R3; 
-1 cabo grove com 4 pinos macho;
-1 par de auscultadores com fio.
-
-
-## Montagem 
-Encaixar a placa Adafruit Music Maker sobre o Arduino Uno, alinhando cuidadosamente todos os pinos.
-Inserir o cartão microSD na ranhura da placa Music Maker.
-Ligar os auscultadores à entrada de áudio da placa Music Maker.
-Ligar a ficha branca do cabo do sensor à entrada correspondente na placa do leitor de impressões digitais.
-Ligar os fios da outra extremidade às entradas da placa Music Maker, respeitando as seguintes ligações:
-Fio preto → Entrada GND;
-Fio vermelho → Entrada 5V;
-Fio amarelo → Entrada 2;
-Fio branco → Entrada 5.
-Ligar o Arduino ao computador através do cabo USB.
-
-Após criarmos o conceito, o código e colocarmos o arduino a funcionar, fizemos também uma pequena caixa de papelão para deixar tudo mais organizado e simular como o nosso objeto poderia ser apresentado, por exemplo, numa exposição artística.
-
-![Caixa com o Arduino lá dentro](media/prototipo-interior-arduino.jpg)
+![Protótipo com caixa](media/prototipo-interior-arduino.jpg)
 
 
 ## b) Referências
@@ -72,10 +48,9 @@ Com isto retirámos a ideia da ligação do uso do scanner de impressões digita
 | Cartão microSD 32 GB	| 1 | Guarda os ficheiros MP3 (as 15 músicas) | — |
 
 
-- **Repositório GitHub** [https://github.com/lunaoliveirapascoal05/Arduino_Laura_Luna]
+- **Repositório GitHub** (https://github.com/lunaoliveirapascoal05/Arduino_Laura_Luna)
 
 ## Esquema do circuito
-
 
 ![Tinkercad- Esquema de circuito](media/esquema-de-ligacoes.jpg)
 
@@ -87,22 +62,23 @@ Com isto retirámos a ideia da ligação do uso do scanner de impressões digita
 No setup() o código corre uma vez ao ligar, quando o arduino é ligado, ele inicia o gerador de números, o pino A0 não está ligado a nada, é lido apenas para obtermos o valor aleatório das músicas para que não esteja sempre a sortear a mesma sequência de músicas.
 Após isso, ele liga o leitor de música (Adafruit shield), lê o cartão microSD e define um volume.
 Por fim liga o leitor de impressões digitais.
-A cada volta do loop(), ele faz a pergunta, "está algum dedo pousado no leitor de impressões digitais?", se estiver ele toca a música que foi escolhida aleatóriamente, e quando o dedo é retirado, ele reconhece e pára a música. Quando ele está parado (sem dedo em cima do leitor), e ele reconhece um dedo que já foi previamente detetado, ele devolve o número que foi anteriormente atribuído de 1 a 15 (quantidade de músicas no cartão microsd).
-Quando estas 15 vagas são preenchidas, a vaga 1 é substituída pela impressão digital que foi usada mais recentemente.
+A cada volta do loop(), ele faz a pergunta, "está algum dedo pousado no leitor de impressões digitais?", se estiver ele toca a música que foi escolhida aleatóriamente, e quando o dedo é retirado, ele reconhece e pára a música. Quando ele está parado (sem dedo em cima do leitor), e ele reconhece um dedo que já foi previamente detetado, ele devolve o número que foi anteriormente atribuído de 1 a 15 (quantidade de músicas no cartão microSD).
+Quando estas 15 vagas são preenchidas, o dedo novo volta à vaga 1 e substitui o dedo que foi registado há mais tempo.
 
 Com isto, com o dedo colocado corretamente, o arduino consulta a memória e se a impressão já tiver sido detetada toca sempre a mesma música.
 
 
-```SE existir um dedo no sensor
+```
+SE existir um dedo no sensor
 ENTÃO
     LER a impressão digital
     IDENTIFICAR o utilizador
-      SE a impressão já está registada
-      USAR o número que lhe foi atribuído
-SENÃO
-      Registar a impressão com o próximo número livre (1 a 15)
+     SE a impressão já está registada
+        USAR o número que lhe foi atribuído
+     SENÃO
+        REGISTAR a impressão com o próximo número livre (1 a 15)
     SELECIONAR a música correspondente
-       SE ainda não estiver registado/não tiver música associada
+       SE ainda não tiver música associada
          SORTEAR uma música e GUARDAR na memória 
     REPRODUZIR a música
 
@@ -114,7 +90,7 @@ REPETIR o ciclo
 ```
 
 ### Calibração
-Dentro do nosso projeto, a calibração não se aplica por não haver sensores com valores a calibrar. O leitor de impressões digitais faz a decisão de reconhecer a impressão digital e associar o número aleatóriamente.
+Dentro do nosso projeto, a calibração não se aplica por não haver sensores com valores a calibrar. O leitor de impressões digitais faz a decisão de reconhecer a impressão digital e associar o número aleatoriamente.
 
 ### Código
 
@@ -122,14 +98,13 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ## e) Referências técnicas
 
-- **[Adafruit shield site oficial](https://learn.adafruit.com/adafruit-music-maker-shield-vs1053-mp3-wav-wave-ogg-vorbis-player)** — Site do shield usado para entender como funciona, as possibilidades, e uso da library da mesma
-- **[Just Baselmans / 3 opções para reproduzir áudio no Arduino](https://www.youtube.com/watch?v=UN9XPWHamHw)** — Opções de reprodução de áudio e estudo da lógica do arduino
-- **[BMonster Laboratory / Crie um tocador de música Arduino usando um shield de MP3 Sparkfun - Um tutorial para iniciante](https://www.youtube.com/watch?v=ERwS_yn8ClY)** — Montagem do Arduino 
+- **[Adafruit Music Maker Shield — guia oficial](https://learn.adafruit.com/adafruit-music-maker-shield-vs1053-mp3-wav-wave-ogg-vorbis-player)** — Aproveitámos a biblioteca Adafruit, os pinos do shield e as regras para os ficheiros do cartão (nomes `track001.mp3` a `track015.mp3`) para ler e reproduzir as músicas de maneira correta.
+- **[Biblioteca Adafruit Fingerprint Sensor](https://github.com/adafruit/Adafruit-Fingerprint-Sensor-Library)** — Aproveitámos as funções para ler o dedo, procurar a impressão na memória do leitor e registar impressões novas.
+- **[Just Baselmans / 3 opções para reproduzir áudio no Arduino](https://www.youtube.com/watch?v=UN9XPWHamHw)** - Comparação entre módulos de áudio para escolher o shield, que já traz leitor de cartão e descodificador de MP3.
+- **[BMonster Laboratory / Crie um tocador de música Arduino usando um shield de MP3 Sparkfun - Um tutorial para iniciante](https://www.youtube.com/watch?v=ERwS_yn8ClY)** — Aproveitámos a montagem do shield com o Arduino e o teste inicial de reprodução de música.
 
 
 ## Registo do protótipo
-
-[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
 
 ![Protótipo em uso](media/interacao-duas-maos.jpg)
 
@@ -141,7 +116,31 @@ O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está c
 
 ![Ligações arduino](media/montagem-teste-do-sensor.jpg)
 
-**Vídeo de demonstração a funcionar:** [https://youtube.com/shorts/N-s2b2-GKKQ]
+[**Vídeo de demonstração a funcionar:**] (https://youtube.com/shorts/N-s2b2-GKKQ)
+
+## Materiais usados
+1 placa Uno;
+1 shield Adafruit MP3;
+1 sensor de impressão digital;
+1 cartão microSD com 15 músicas;
+1 cabo USB R3; 
+1 cabo grove com 4 pinos macho;
+1 par de auscultadores com fio.
+
+
+## Montagem 
+Encaixar a placa Adafruit Music Maker sobre o Arduino Uno, alinhando cuidadosamente todos os pinos.
+Inserir o cartão microSD na ranhura da placa Music Maker.
+Ligar os auscultadores à entrada de áudio da placa Music Maker.
+Ligar a ficha branca do cabo do sensor à entrada correspondente na placa do leitor de impressões digitais.
+Ligar os fios da outra extremidade às entradas da placa Music Maker, respeitando as seguintes ligações:
+Fio preto → Entrada GND;
+Fio vermelho → Entrada 5V;
+Fio amarelo → Entrada 2;
+Fio branco → Entrada 5.
+Ligar o Arduino ao computador através do cabo USB.
+
+Após criarmos o conceito, o código e colocarmos o arduino a funcionar, fizemos também uma pequena caixa de papelão para deixar tudo mais organizado e simular como o nosso objeto poderia ser apresentado, por exemplo, numa exposição artística.
 
 ## Processo
 
@@ -162,7 +161,7 @@ Usámos o Claude como apoio para escrever e corrigir o código, e para ajudar na
 Prompts:
 - Ajuda-me a criar um código para arduino que permita associar uma impressão digital a uma música aleatória dentro desta lista (print das músicas nos ficheiros do cartão microsd)
 - Como faço para que, quando uma impressão digital que já tenha sido registada, quando volta a ser colocada no leitor, volte a reproduzir a mesma música
-- Explica-me passo a passo de que forma devo encaixar os diferentes componentes, estes sendo: Arduino UNO, Shield da Ada fruit MP3 music maker, cartão microSD, leitor de impressões digitais UART, cabo de Ligação Grove jumper/macho, auscultadores de ouvido, cabo USB R3.
+- Explica-me passo a passo de que forma devo encaixar os diferentes componentes, estes sendo: Arduino UNO, Shield da Adafruit MP3 music maker, cartão microSD, leitor de impressões digitais UART, cabo de Ligação Grove jumper/macho, auscultadores de ouvido, cabo USB R3.
 
 ---
 

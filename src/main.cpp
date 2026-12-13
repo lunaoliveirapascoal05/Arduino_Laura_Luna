@@ -12,8 +12,8 @@ SoftwareSerial sensorSerial(2, 5);
 Adafruit_Fingerprint finger(&sensorSerial);
 
 void setup() {
-// aplicação do random nas músicas (sorteio)
   player.begin();
+// aplicação do random nas músicas (sorteio)
   randomSeed(analogRead(A0));
 // cartão SD
   SD.begin(4);
@@ -24,7 +24,7 @@ void setup() {
 }
 
 void loop() {
-// lê o leitor
+// Lê o leitor
   uint8_t g = finger.getImage();
 
 // Ele toca quando um dedo é posicionado no leitor de impressões digitais, e para quando o dedo é retirado
@@ -33,31 +33,31 @@ void loop() {
     return;
   }
 
-// Fica parado (sem tocar música) á espera de um dedo
+// Fica parado (sem tocar música) à espera de um dedo
   if (g != FINGERPRINT_OK || finger.image2Tz(1) != FINGERPRINT_OK) return;
 
   int id;
   if (finger.fingerSearch() == FINGERPRINT_OK) {
-// dedo previamente reconhecido
+// Dedo previamente reconhecido
     id = finger.fingerID;
   } else {
-// dedo novo: regista
+// Dedo novo: regista
     id = EEPROM.read(0);
-// próximo número de dedo a registar ex:track007.mp3 (7)
+// Próximo número de dedo a registar ex:track007.mp3 (7)
     if (id < 1 || id > 15) id = 1;
     finger.image2Tz(2);
     finger.createModel();
     finger.storeModel(id);
-// se o número já existe, substitui o mais antigo
-// próximo número (1 a 15, em loop)
+// Se o número já existe, substitui o mais antigo
+// Próximo número (1 a 15, em loop)
     EEPROM.update(0, id % 15 + 1);       
-//música nova para este número
+//Música nova para este número
     EEPROM.update(id, 0);
    } 
 
-// música deste dedo
+// Música deste dedo
   int song = EEPROM.read(id);
-// sem música: sorteia e guarda
+// Sem música: sorteia e guarda
   if (song < 1 || song > 15) {
     song = random(1, 16);
     EEPROM.update(id, song);
