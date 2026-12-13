@@ -50,7 +50,7 @@ Com isto retirámos a ideia da ligação do uso do scanner de impressões digita
 
 - **Repositório GitHub** [Arduino_Laura_Luna](https://github.com/lunaoliveirapascoal05/Arduino_Laura_Luna)
 
-- **GitHub Pages**[Música à ponta dos dedos](https://lunaoliveirapascoal05.github.io/Arduino_Laura_Luna/)
+- **GitHub Pages** [Música à ponta dos dedos](https://lunaoliveirapascoal05.github.io/Arduino_Laura_Luna/)
 ## Esquema do circuito
 
 ![Tinkercad- Esquema de circuito](media/esquema-de-ligacoes.jpg)
